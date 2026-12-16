@@ -33,6 +33,8 @@
       --pill-ink: #435762;
       --pill-bg: rgb(255 255 255 / 72%);
       --data-note-ink: #39545d;
+      --tooltip-bg: #fff;
+      --tooltip-ink: #1d3038;
       --shadow: 0 16px 42px rgb(22 45 59 / 7%);
     }
 
@@ -733,6 +735,8 @@
       --pill-ink: #e7efed;
       --pill-bg: rgb(255 255 255 / 5%);
       --data-note-ink: #e7efed;
+      --tooltip-bg: #263638;
+      --tooltip-ink: #e7efed;
       --shadow: 0 16px 42px rgb(0 0 0 / 24%);
       background: radial-gradient(ellipse at 82% 0, color-mix(in srgb, var(--teal) 9%, transparent), transparent 34rem), var(--paper);
     }
@@ -761,8 +765,28 @@
     body[data-theme="dark"] footer a { color: var(--link); }
 
     .empty-note {
+      margin: 14px 0 0;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--teal-soft);
       color: var(--muted);
-      font-style: italic;
+      font-weight: 600;
+    }
+
+    .chart-tooltip {
+      position: fixed;
+      z-index: 20;
+      max-width: min(320px, calc(100vw - 24px));
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--tooltip-ink);
+      background: var(--tooltip-bg);
+      box-shadow: var(--shadow);
+      font-size: 0.8rem;
+      line-height: 1.4;
+      pointer-events: none;
     }
 
     .insight-block {
@@ -928,6 +952,7 @@
           <div class="metric-card"><span>Median sale price</span><strong id="explore-median">—</strong></div>
           <div class="metric-card"><span>Sales in current view</span><strong id="explore-count">—</strong></div>
         </div>
+        <p class="empty-note" id="explore-empty-state" role="status" aria-live="polite" hidden>No sales match those filters. Try changing a selection or widening the price and living-area ranges.</p>
         <div class="explore-grid">
           <section class="explore-panel" aria-labelledby="map-title">
             <h3 id="map-title">Select a city on the map</h3>
@@ -1156,6 +1181,8 @@
     <p>Source: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
     <p>Methods and column definitions: <a href="docs/data_description_sheet.md">data description sheet</a>. Values are calculated from the source CSV in the browser.</p>
   </footer>
+
+  <div class="chart-tooltip" id="chart-tooltip" role="tooltip" aria-hidden="true" hidden></div>
 
   <script>
     const dataPath = "data/college_town_home_sales.csv";
@@ -1465,20 +1492,30 @@
     function drawBars(id, entries, title, valueLabel, formatter, options = {}) {
       const width = 980;
       const left = options.left || 310;
-      const plotWidth = width - left - (window.innerWidth <= 620 ? 190 : 82);
+      const plotWidth = width - left - (window.innerWidth <= 620 ? 190 : 155);
       const top = 38;
       const rowHeight = options.rowHeight || 26;
-      const height = top + entries.length * rowHeight + 42;
-      const svg = prepareChart(id, title, `${entries.length} categories; horizontal bars show ${valueLabel}.`, width, height);
+      const height = top + entries.length * rowHeight + 62;
+      const axisLabels = {
+        "median price": "Median sale price (USD)",
+        "median sale price": "Median sale price (USD)",
+        "median days": "Median days on market",
+        "tax burden": "Annual tax as a share of sale price (%)"
+      };
+      const xAxisLabel = options.xAxisLabel || axisLabels[valueLabel] || valueLabel;
+      const yAxisLabel = options.yAxisLabel || (title.toLowerCase().includes("campus area") ? "Campus area" : "City");
+      const svg = prepareChart(id, title, `${entries.length} ${yAxisLabel.toLowerCase()} categories; horizontal bars show ${xAxisLabel.toLowerCase()}.`, width, height);
       const max = options.max || Math.max(...entries.map((entry) => entry.value || 0), 0);
       const domainMax = max > 0 ? max * 1.08 : 1;
       const tickCount = window.innerWidth <= 620 ? 2 : 4;
 
+      axisText(svg, left / 2, 20, yAxisLabel);
       for (let tick = 0; tick <= tickCount; tick += 1) {
         const x = left + (plotWidth * tick) / tickCount;
-        svg.appendChild(svgElement("line", { x1: x, y1: top - 8, x2: x, y2: height - 31, class: tick === 0 ? "axis" : "grid" }));
-        axisText(svg, x, height - 10, formatter((domainMax * tick) / tickCount));
+        svg.appendChild(svgElement("line", { x1: x, y1: top - 8, x2: x, y2: height - 45, class: tick === 0 ? "axis" : "grid" }));
+        axisText(svg, x, height - 25, formatter((domainMax * tick) / tickCount));
       }
+      axisText(svg, left + plotWidth / 2, height - 5, xAxisLabel);
 
       entries.forEach((entry, index) => {
         const y = top + index * rowHeight;
@@ -1506,20 +1543,22 @@
     function drawMeanMedian(id, entries) {
       const width = 980;
       const left = 310;
-      const plotWidth = width - left - (window.innerWidth <= 620 ? 180 : 72);
+      const plotWidth = width - left - (window.innerWidth <= 620 ? 180 : 125);
       const top = 55;
       const rowHeight = 36;
-      const height = top + entries.length * rowHeight + 40;
+      const height = top + entries.length * rowHeight + 62;
       const svg = prepareChart(id, "Mean and median sale price by city", "Each city has a median-price dot and a mean-price dot on the same dollar scale.", width, height);
       const max = Math.max(...entries.map((entry) => entry.mean), 0) * 1.08;
       const domainMax = max || 1;
 
+      axisText(svg, left / 2, 21, "City");
       const tickCount = window.innerWidth <= 620 ? 2 : 4;
       for (let tick = 0; tick <= tickCount; tick += 1) {
         const x = left + (plotWidth * tick) / tickCount;
-        svg.appendChild(svgElement("line", { x1: x, y1: top - 17, x2: x, y2: height - 29, class: tick === 0 ? "axis" : "grid" }));
-        axisText(svg, x, height - 9, formatCurrency((domainMax * tick) / tickCount, 0));
+        svg.appendChild(svgElement("line", { x1: x, y1: top - 17, x2: x, y2: height - 45, class: tick === 0 ? "axis" : "grid" }));
+        axisText(svg, x, height - 25, formatCurrency((domainMax * tick) / tickCount, 0));
       }
+      axisText(svg, left + plotWidth / 2, height - 5, "Sale price (USD)");
       entries.forEach((entry, index) => {
         const y = top + index * rowHeight;
         const xMedian = left + (entry.median / domainMax) * plotWidth;
@@ -1637,16 +1676,18 @@
       const plotWidth = width - left - (window.innerWidth <= 620 ? 180 : 98);
       const top = 48;
       const rowHeight = 43;
-      const height = top + entries.length * rowHeight + 38;
+      const height = top + entries.length * rowHeight + 62;
       const svg = prepareChart(id, "2024 and 2025 median sale price by campus area", "Each campus area shows paired median-price bars for 2024 and 2025, plus the percentage change.", width, height);
       const max = Math.max(...entries.flatMap((entry) => [entry.median24, entry.median25]), 0) * 1.08 || 1;
 
+      axisText(svg, left / 2, 20, "Campus area");
       const tickCount = window.innerWidth <= 620 ? 2 : 4;
       for (let tick = 0; tick <= tickCount; tick += 1) {
         const x = left + (plotWidth * tick) / tickCount;
-        svg.appendChild(svgElement("line", { x1: x, y1: top - 14, x2: x, y2: height - 28, class: tick === 0 ? "axis" : "grid" }));
-        axisText(svg, x, height - 8, formatCurrency((max * tick) / tickCount, 0));
+        svg.appendChild(svgElement("line", { x1: x, y1: top - 14, x2: x, y2: height - 45, class: tick === 0 ? "axis" : "grid" }));
+        axisText(svg, x, height - 25, formatCurrency((max * tick) / tickCount, 0));
       }
+      axisText(svg, left + plotWidth / 2, height - 5, "Sale price (USD)");
       entries.forEach((entry, index) => {
         const y = top + index * rowHeight;
         svg.appendChild(svgElement("text", { x: left - 12, y: y + 12, "text-anchor": "end", "font-size": 11.5, class: "category-label" }, entry.campus));
@@ -1672,7 +1713,8 @@
       const plotHeight = height - top - bottom;
       const max = Math.max(...entries.map((entry) => entry.count), 0);
       const domainMax = Math.max(1, Math.ceil(max / 50) * 50);
-      const svg = prepareChart(id, "Monthly sale counts", "A line chart of the number of sales in each month from January through December.", width, height);
+      const svg = prepareChart(id, "Monthly sale counts", "A line chart of the number of sales in each month from January through December. The horizontal axis is month and the vertical axis is sales.", width, height);
+      axisText(svg, left / 2, 20, "Sales");
       for (let tick = 0; tick <= 4; tick += 1) {
         const value = (domainMax * tick) / 4;
         const y = top + plotHeight - (plotHeight * tick) / 4;
@@ -1695,6 +1737,7 @@
         svg.appendChild(svgElement("text", { x: point.x, y: point.y - 11, "text-anchor": "middle", "font-size": 11, "font-weight": 700 }, point.count.toLocaleString("en-US")));
         axisText(svg, point.x, height - 22, point.month.slice(0, 3));
       });
+      axisText(svg, left + plotWidth / 2, height - 3, "Month");
     }
 
     function drawDistanceHistogram(id, distances, middle) {
@@ -1712,7 +1755,8 @@
       distances.forEach((distance) => { bins[Math.min(Math.floor(distance), bucketCount - 1)].count += 1; });
       const maxCount = Math.max(...bins.map((bin) => bin.count), 0);
       const domainMax = Math.max(1, Math.ceil(maxCount / 100) * 100);
-      const svg = prepareChart(id, "Miles to campus for qualifying sales", `Histogram with one-mile bins; the vertical marker is the median distance of ${formatNumber(middle, 1)} miles.`, width, height);
+      const svg = prepareChart(id, "Miles to campus for qualifying sales", `Histogram with one-mile bins; the horizontal axis is distance in miles and the vertical axis is the number of sales. The vertical marker is the median distance of ${formatNumber(middle, 1)} miles.`, width, height);
+      axisText(svg, left / 2, 20, "Sales");
 
       for (let tick = 0; tick <= 4; tick += 1) {
         const y = top + plotHeight - (plotHeight * tick) / 4;
@@ -1741,6 +1785,52 @@
       }
       axisText(svg, width - right, height - 7, "Miles to campus", "end");
     }
+
+    const chartTooltip = document.getElementById("chart-tooltip");
+
+    function chartTooltipMark(target) {
+      if (!(target instanceof Element)) return null;
+      const chart = target.closest("svg.chart, svg.q3-chart");
+      if (!chart) return null;
+      let mark = target;
+      while (mark && mark !== chart) {
+        const title = Array.from(mark.children).find((child) => child.localName === "title");
+        if (title) return { chart, text: title.textContent };
+        mark = mark.parentElement;
+      }
+      return null;
+    }
+
+    function positionChartTooltip(x, y) {
+      const bounds = chartTooltip.getBoundingClientRect();
+      chartTooltip.style.left = `${Math.max(10, Math.min(x + 14, innerWidth - bounds.width - 10))}px`;
+      chartTooltip.style.top = `${Math.max(10, Math.min(y + 14, innerHeight - bounds.height - 10))}px`;
+    }
+
+    function hideChartTooltip() {
+      chartTooltip.hidden = true;
+      chartTooltip.setAttribute("aria-hidden", "true");
+    }
+
+    document.addEventListener("pointerover", (event) => {
+      const mark = chartTooltipMark(event.target);
+      if (!mark) {
+        hideChartTooltip();
+        return;
+      }
+      chartTooltip.textContent = mark.text;
+      chartTooltip.hidden = false;
+      chartTooltip.setAttribute("aria-hidden", "false");
+      positionChartTooltip(event.clientX, event.clientY);
+    });
+
+    document.addEventListener("pointermove", (event) => {
+      if (!chartTooltip.hidden) positionChartTooltip(event.clientX, event.clientY);
+    });
+
+    document.addEventListener("pointerout", (event) => {
+      if (!chartTooltipMark(event.relatedTarget)) hideChartTooltip();
+    });
 
     function calculateStaticResults(rows) {
       const cities = [...new Set(rows.map(cityName))].sort((a, b) => a.localeCompare(b));
@@ -1895,7 +1985,7 @@
       drawBars("q6-chart", result.q6.map((entry) => ({
         label: entry.campus, value: entry.burden, display: formatPercent(entry.burden, 2),
         tooltip: `${entry.campus}: ${formatPercent(entry.burden, 4)} (${formatCurrency(entry.tax, 2)} tax ÷ ${formatCurrency(entry.price, 2)} sale price; ${entry.count.toLocaleString("en-US")} sales)`
-      })), "Total annual tax as a share of total sale price", "tax burden", (value) => `${formatNumber(value, 1)}%`, { left: 350 });
+      })), "Total annual tax as a share of total sale price", "tax burden", (value) => `${formatNumber(value, 1)}%`, { left: 350, yAxisLabel: "Campus area" });
       renderTable("q6-table", ["Campus area", "Qualifying sales", "Tax total", "Sale-price total", "Tax burden"],
         result.q6.map((entry) => [entry.campus, entry.count.toLocaleString("en-US"), formatCurrency(entry.tax, 2), formatCurrency(entry.price, 2), formatPercent(entry.burden, 4)]), [1, 2, 3, 4]);
 
@@ -1921,7 +2011,7 @@
       error.textContent = message;
       error.hidden = !message;
       inputIds.forEach((id) => {
-        document.getElementById(id).setAttribute("aria-invalid", invalidIds.includes(id) ? "true" : "false");
+        document.getElementById(id).setAttribute("aria-invalid", String(Boolean(message) && invalidIds.includes(id)));
       });
     }
 
@@ -2480,6 +2570,7 @@
       saveDashboardState(state);
       document.getElementById("share-status").textContent = "Filter settings are saved in this page URL.";
       const matches = dashboardRows.filter((row) => dashboardRowsMatch(row, state));
+      document.getElementById("explore-empty-state").hidden = matches.length > 0;
       document.getElementById("explore-count").textContent = matches.length.toLocaleString("en-US");
       document.getElementById("explore-median").textContent =
         formatCurrency(median(matches.map((row) => numberOrNull(row.sale_price))));
