@@ -114,11 +114,12 @@
       cursor: pointer;
     }
 
-    .action-button:hover { border-color: var(--teal); }
+    .action-button:hover { border-color: var(--teal); background: var(--teal-soft); }
     .action-button:focus-visible, .compare-select:focus-visible {
       outline: 3px solid color-mix(in srgb, var(--teal) 24%, transparent);
       outline-offset: 2px;
     }
+    .action-button:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .explore-section { margin-bottom: 24px; }
 
@@ -130,19 +131,30 @@
       color: var(--muted);
     }
 
-    .explore-controls { margin-top: 18px; }
+    .explore-controls {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 18px;
+    }
+
+    .explore-controls .range-controls { grid-column: span 2; }
 
     .range-controls {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 9px 14px;
-      width: 100%;
+      min-width: 0;
     }
 
     .range-controls input[type="range"] {
       min-height: 24px;
       padding: 0;
       accent-color: var(--teal);
+    }
+
+    .range-controls input[type="range"]:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--teal) 24%, transparent);
+      outline-offset: 3px;
     }
 
     .metric-grid {
@@ -220,6 +232,7 @@
       cursor: pointer;
     }
     #city-map .map-point:hover, #city-map .map-point:focus { fill: var(--highlight); outline: none; }
+    #city-map .map-point:focus-visible { stroke: var(--highlight); stroke-width: 4; }
     #city-map .map-point[aria-pressed="true"] { fill: var(--highlight); }
 
     .compare-results {
@@ -251,6 +264,12 @@
       cursor: pointer;
     }
 
+    .map-city-button:hover { border-color: var(--teal); background: var(--teal-soft); }
+    .map-city-button:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--teal) 24%, transparent);
+      outline-offset: 2px;
+    }
+
     .map-city-button[aria-pressed="true"] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
 
     .compare-card {
@@ -272,6 +291,9 @@
     }
 
     .sort-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       padding: 0;
       border: 0;
       color: inherit;
@@ -283,10 +305,28 @@
       cursor: pointer;
     }
 
+    .sort-button::after {
+      width: 0;
+      height: 0;
+      border-right: 4px solid transparent;
+      border-bottom: 5px solid currentColor;
+      border-left: 4px solid transparent;
+      content: "";
+      opacity: 0.3;
+    }
+
     .sort-button:focus-visible {
       outline: 2px solid var(--teal);
       outline-offset: 2px;
     }
+
+    th[aria-sort="ascending"], th[aria-sort="descending"] {
+      color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    th[aria-sort="ascending"] .sort-button::after { opacity: 1; }
+    th[aria-sort="descending"] .sort-button::after { transform: rotate(180deg); opacity: 1; }
 
     .table-pagination {
       display: flex;
@@ -406,8 +446,8 @@
     }
 
     .controls {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
       gap: 14px;
       align-items: end;
       margin-top: 20px;
@@ -419,8 +459,7 @@
 
     .control-field {
       display: grid;
-      min-width: min(100%, 190px);
-      flex: 1 1 190px;
+      min-width: 0;
       gap: 6px;
       color: var(--control-label);
       font-size: 0.82rem;
@@ -440,9 +479,12 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .control-field input:focus, .control-field select:focus {
+    .control-field input:hover, .control-field select:hover { border-color: var(--teal); }
+
+    .control-field input:focus-visible, .control-field select:focus-visible {
       border-color: var(--teal);
       outline: 3px solid color-mix(in srgb, var(--teal) 22%, transparent);
+      outline-offset: 1px;
     }
 
     .control-field [aria-invalid="true"] { border-color: var(--red); }
@@ -747,7 +789,11 @@
     }
 
     footer p { margin: 7px 0; }
-    footer a { color: #315d70; }
+    footer a { color: var(--link); }
+
+    @media (max-width: 900px) {
+      .explore-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
 
     @media (max-width: 620px) {
       .page-shell { width: min(100% - 26px, 1120px); }
@@ -756,6 +802,8 @@
       .data-note { grid-template-columns: 25px 1fr; }
       .chart-heading { align-items: flex-start; }
       .q3-chart-panel h3, .q3-chart-panel p { min-height: 0; }
+      .explore-controls { grid-template-columns: minmax(0, 1fr); }
+      .explore-controls .range-controls { grid-column: auto; }
     }
 
     @media (max-width: 760px) {
@@ -2346,7 +2394,7 @@
         const button = document.createElement("button");
         button.className = "sort-button";
         button.type = "button";
-        button.textContent = `${label}${dashboardSort.key === key ? (dashboardSort.direction === "asc" ? " ↑" : " ↓") : ""}`;
+        button.textContent = label;
         button.addEventListener("click", () => {
           dashboardSort.direction = dashboardSort.key === key
             ? (dashboardSort.direction === "asc" ? "desc" : "asc") : "asc";
