@@ -906,7 +906,7 @@
       const left = 310;
       const plotWidth = width - left - 72;
       const top = 55;
-      const rowHeight = 26;
+      const rowHeight = 36;
       const height = top + entries.length * rowHeight + 40;
       const svg = prepareChart(id, "Mean and median sale price by city", "Each city has a median-price dot and a mean-price dot on the same dollar scale.", width, height);
       const max = Math.max(...entries.map((entry) => entry.mean), 0) * 1.08;
@@ -923,15 +923,21 @@
         const xMean = left + (entry.mean / domainMax) * plotWidth;
         svg.appendChild(svgElement("text", {
           x: left - 12, y: y + 4, "text-anchor": "end", "font-size": 12
-        }, entry.label));
+        }, entry.city));
         svg.appendChild(svgElement("line", {
           x1: Math.min(xMedian, xMean), y1: y, x2: Math.max(xMedian, xMean), y2: y, class: "connector"
         }));
         const medianDot = svgElement("circle", { cx: xMedian, cy: y, r: 5, class: "dot-median" });
-        medianDot.appendChild(svgElement("title", {}, `${entry.label} median: ${formatCurrency(entry.median)}`));
+        medianDot.appendChild(svgElement("title", {}, `${entry.city} median: ${formatCurrency(entry.median)}`));
         const meanDot = svgElement("circle", { cx: xMean, cy: y, r: 5, class: "dot-mean" });
-        meanDot.appendChild(svgElement("title", {}, `${entry.label} mean: ${formatCurrency(entry.mean, 2)}`));
+        meanDot.appendChild(svgElement("title", {}, `${entry.city} mean: ${formatCurrency(entry.mean, 2)}`));
         svg.append(medianDot, meanDot);
+        svg.appendChild(svgElement("text", {
+          x: xMedian, y: y - 8, "text-anchor": "middle", "font-size": 10, "font-weight": 600, class: "dot-median"
+        }, formatCurrency(entry.median)));
+        svg.appendChild(svgElement("text", {
+          x: xMean, y: y + 14, "text-anchor": "middle", "font-size": 10, "font-weight": 600, class: "dot-mean"
+        }, formatCurrency(entry.mean, 2)));
       });
     }
 
