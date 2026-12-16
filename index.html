@@ -79,6 +79,212 @@
       margin-top: 26px;
     }
 
+    .site-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .action-button, .compare-select {
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--card);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .action-button:hover { border-color: var(--teal); }
+    .action-button:focus-visible, .compare-select:focus-visible {
+      outline: 3px solid rgb(8 126 131 / 24%);
+      outline-offset: 2px;
+    }
+
+    .explore-section { margin-bottom: 24px; }
+
+    .explore-section > h2 { margin-top: 0; }
+
+    .explore-intro {
+      max-width: 850px;
+      margin: 12px 0 0;
+      color: var(--muted);
+    }
+
+    .explore-controls { margin-top: 18px; }
+
+    .range-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 14px;
+      width: 100%;
+    }
+
+    .range-controls input[type="range"] {
+      min-height: 24px;
+      padding: 0;
+      accent-color: var(--teal);
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .metric-card {
+      min-width: 0;
+      padding: 15px 17px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+    }
+
+    .metric-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .metric-card strong {
+      display: block;
+      margin-top: 4px;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .explore-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .explore-panel {
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+    }
+
+    .explore-panel h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .explore-panel > p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    #city-map {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-top: 8px;
+      overflow: visible;
+      font-family: inherit;
+    }
+
+    #city-map .map-grid { stroke: var(--line); stroke-width: 1; }
+    #city-map .map-label { fill: var(--ink); font-size: 11px; }
+    #city-map .map-point {
+      fill: var(--teal);
+      stroke: var(--card);
+      stroke-width: 2;
+      cursor: pointer;
+    }
+    #city-map .map-point:hover, #city-map .map-point:focus { fill: var(--gold); outline: none; }
+    #city-map .map-point[aria-pressed="true"] { fill: var(--red); }
+
+    .compare-results {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .map-city-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .map-city-button {
+      min-width: 0;
+      min-height: 36px;
+      padding: 6px 8px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: var(--ink);
+      background: var(--paper);
+      font: inherit;
+      font-size: 0.78rem;
+      text-align: left;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+    }
+
+    .map-city-button[aria-pressed="true"] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+
+    .compare-card {
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--paper);
+      overflow-wrap: anywhere;
+    }
+
+    .compare-card h4 { margin: 0 0 6px; font-size: 0.9rem; }
+    .compare-card p { margin: 4px 0 0; color: var(--muted); font-size: 0.83rem; }
+
+    .share-status {
+      min-height: 1.4em;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .sort-button {
+      padding: 0;
+      border: 0;
+      color: inherit;
+      background: transparent;
+      font: inherit;
+      font-weight: 750;
+      text-align: left;
+      text-transform: inherit;
+      cursor: pointer;
+    }
+
+    .sort-button:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+    }
+
+    .table-pagination {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
     .pill {
       display: inline-flex;
       align-items: center;
@@ -301,7 +507,7 @@
     .q3-chart {
       display: block;
       width: 100%;
-      min-width: 520px;
+      min-width: 0;
       height: auto;
       overflow: visible;
       font-family: inherit;
@@ -343,7 +549,7 @@
     svg.chart {
       display: block;
       width: 100%;
-      min-width: 760px;
+      min-width: 0;
       height: auto;
       overflow: visible;
       color: var(--ink);
@@ -405,15 +611,16 @@
     .table-scroll {
       max-width: 100%;
       margin-top: 12px;
-      overflow: auto;
+      overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 10px;
     }
 
     table {
       width: 100%;
+      table-layout: fixed;
       border-collapse: collapse;
-      background: white;
+      background: var(--card);
       font-variant-numeric: tabular-nums;
       font-size: 0.88rem;
     }
@@ -422,7 +629,7 @@
       padding: 10px 12px;
       border-bottom: 1px solid #e9eef0;
       text-align: left;
-      white-space: nowrap;
+      overflow-wrap: anywhere;
     }
 
     th {
@@ -438,6 +645,55 @@
     td.numeric { text-align: right; }
     tbody tr:last-child td { border-bottom: 0; }
     tbody tr:hover { background: #f7fbfa; }
+
+    body[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #e5eef1;
+      --muted: #a9bac1;
+      --paper: #111a1f;
+      --card: #19262d;
+      --line: #35474f;
+      --teal: #56c5c1;
+      --teal-soft: #1d4142;
+      --blue: #79b4df;
+      --gold: #efb75f;
+      --red: #ef8a81;
+      --shadow: 0 16px 42px rgb(0 0 0 / 24%);
+      background: radial-gradient(ellipse at 82% 0, rgb(86 197 193 / 9%), transparent 34rem), var(--paper);
+    }
+
+    body[data-theme="dark"] .pill,
+    body[data-theme="dark"] .action-button,
+    body[data-theme="dark"] .compare-select { color: var(--ink); }
+
+    body[data-theme="dark"] .data-note {
+      border-color: #315255;
+      color: #c4d6db;
+      background: #1b3437;
+    }
+
+    body[data-theme="dark"] .data-note strong,
+    body[data-theme="dark"] .answer strong { color: #8fe1dc; }
+
+    body[data-theme="dark"] .answer { background: #1c3033; }
+    body[data-theme="dark"] .selection-note { color: var(--ink); background: #202e34; border-color: var(--line); }
+    body[data-theme="dark"] .controls { border-color: var(--line); background: #172329; }
+    body[data-theme="dark"] .control-field { color: #c5d3d8; }
+    body[data-theme="dark"] .control-field input,
+    body[data-theme="dark"] .control-field select {
+      border-color: #50636b;
+      color: var(--ink);
+      background: #111a1f;
+    }
+    body[data-theme="dark"] .q3-chart-panel { border-color: var(--line); background: #172329; }
+    body[data-theme="dark"] .q3-chart .rank-change { fill: #efb75f; }
+    body[data-theme="dark"] .chart-scroll,
+    body[data-theme="dark"] .q3-chart-scroll { border-color: var(--line); }
+    body[data-theme="dark"] th { color: #c2d0d5; background: #202e34; }
+    body[data-theme="dark"] td, body[data-theme="dark"] th { border-color: #35474f; }
+    body[data-theme="dark"] tbody tr:hover { background: #22343b; }
+    body[data-theme="dark"] summary,
+    body[data-theme="dark"] footer a { color: #8fd7dc; }
 
     .empty-note {
       color: var(--muted);
@@ -481,6 +737,45 @@
 
     @media (max-width: 760px) {
       .q3-charts { grid-template-columns: minmax(0, 1fr); }
+      .explore-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 620px) {
+      .range-controls { grid-template-columns: minmax(0, 1fr); }
+      .metric-grid { gap: 8px; }
+      .metric-card { padding: 12px; }
+      .explore-panel { padding: 12px; }
+      .chart-scroll, .q3-chart-scroll { overflow-x: hidden; }
+      .table-scroll { overflow-x: hidden; }
+      .table-scroll table, .table-scroll thead, .table-scroll tbody,
+      .table-scroll tr, .table-scroll th, .table-scroll td { display: block; width: 100%; }
+      .table-scroll thead { display: none; }
+      .table-scroll tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-bottom: 1px solid var(--line);
+      }
+      .table-scroll tbody tr:last-child { border-bottom: 0; }
+      .table-scroll td {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3px;
+        min-width: 0;
+        padding: 8px 9px;
+        border-bottom: 0;
+        text-align: left;
+        font-size: 0.82rem;
+      }
+      .table-scroll td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-size: 0.68rem;
+        font-weight: 750;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+      .table-scroll td.numeric { text-align: left; }
+      .sort-button { max-width: 100%; white-space: normal; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -500,6 +795,9 @@
       <span class="pill">11 campus areas</span>
       <span class="pill">Every figure calculated from the source CSV</span>
     </div>
+    <div class="site-actions">
+      <button class="action-button" type="button" id="theme-toggle" aria-pressed="false">Use dark mode</button>
+    </div>
   </header>
 
   <main class="page-shell">
@@ -511,6 +809,82 @@
     <p id="status" class="status" role="status" aria-live="polite">Loading the sales data and calculating the answers…</p>
 
     <div class="analysis-list">
+      <section class="analysis-card explore-section" id="explore" aria-labelledby="explore-title">
+        <p class="question-label">Explore the data</p>
+        <h2 id="explore-title">Home sales overview</h2>
+        <p class="explore-intro">These shared filters update the overview, city map, comparison and results together. The original Q1–Q10 answers below retain their stated methods and question-specific controls.</p>
+        <div class="controls explore-controls" role="group" aria-label="Shared home sale filters">
+          <label class="control-field" for="explore-city">City or town
+            <select id="explore-city"><option value="">All cities</option></select>
+          </label>
+          <label class="control-field" for="explore-year">Sale year
+            <select id="explore-year"><option value="">All years</option></select>
+          </label>
+          <label class="control-field" for="explore-beds">Bedrooms
+            <select id="explore-beds"><option value="">Any bedrooms</option></select>
+          </label>
+          <label class="control-field" for="explore-min-price">Minimum valid sale price (USD)
+            <input id="explore-min-price" type="number" inputmode="numeric" step="1000">
+          </label>
+          <label class="control-field" for="explore-max-price">Maximum valid sale price (USD)
+            <input id="explore-max-price" type="number" inputmode="numeric" step="1000">
+          </label>
+          <div class="range-controls" role="group" aria-label="Living area range">
+            <label class="control-field" for="explore-min-area">Minimum living area (sq ft)
+              <input id="explore-min-area" type="number" inputmode="numeric" step="1">
+              <input id="explore-min-area-range" type="range" aria-label="Minimum living area slider">
+            </label>
+            <label class="control-field" for="explore-max-area">Maximum living area (sq ft)
+              <input id="explore-max-area" type="number" inputmode="numeric" step="1">
+              <input id="explore-max-area-range" type="range" aria-label="Maximum living area slider">
+            </label>
+          </div>
+          <label class="control-field" for="explore-garage">Garage
+            <select id="explore-garage"><option value="any">Any</option><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option></select>
+          </label>
+          <label class="control-field" for="explore-basement">Basement
+            <select id="explore-basement"><option value="any">Any</option><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option></select>
+          </label>
+          <label class="control-field" for="explore-fireplace">Fireplace
+            <select id="explore-fireplace"><option value="any">Any</option><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option></select>
+          </label>
+        </div>
+        <div class="site-actions">
+          <button class="action-button" type="button" id="copy-share-link">Copy share link</button>
+          <span class="share-status" id="share-status" role="status" aria-live="polite">Filter settings are saved in this page URL.</span>
+        </div>
+        <div class="metric-grid" aria-live="polite" aria-atomic="true">
+          <div class="metric-card"><span>Median sale price</span><strong id="explore-median">—</strong></div>
+          <div class="metric-card"><span>Sales in current view</span><strong id="explore-count">—</strong></div>
+        </div>
+        <div class="explore-grid">
+          <section class="explore-panel" aria-labelledby="map-title">
+            <h3 id="map-title">Select a city on the map</h3>
+            <p>Each point is positioned at the median latitude and longitude of that city’s sales in the CSV; this is a schematic location view, not a street map. Select a point or city button to filter the overview.</p>
+            <svg id="city-map" viewBox="0 0 760 380" role="group" aria-label="Interactive map of city locations"></svg>
+            <div class="map-city-list" id="map-city-list" aria-label="Select a city location"></div>
+          </section>
+          <section class="explore-panel" aria-labelledby="compare-title">
+            <h3 id="compare-title">Compare two cities</h3>
+            <p>The selected pair supplies the comparison locations; the same price, year, bedroom, living-area and home-feature filters as the overview apply to both sides.</p>
+            <div class="controls" role="group" aria-label="City comparison">
+              <label class="control-field" for="compare-city-a">First city
+                <select class="compare-select" id="compare-city-a"></select>
+              </label>
+              <label class="control-field" for="compare-city-b">Second city
+                <select class="compare-select" id="compare-city-b"></select>
+              </label>
+            </div>
+            <div class="compare-results" id="compare-results" aria-live="polite"></div>
+          </section>
+        </div>
+        <div class="chart-heading"><h3>Median valid sale price by city</h3><span>Current shared filters · valid prices only</span></div>
+        <div class="chart-scroll"><svg class="chart" id="explore-chart"></svg></div>
+        <div class="chart-heading"><h3>Matching sales</h3><span id="explore-table-count"></span></div>
+        <div class="table-scroll" id="explore-table"></div>
+        <div class="table-pagination" id="explore-pagination" aria-label="Results table pages"></div>
+      </section>
+
       <section class="analysis-card" id="q1">
         <p class="question-label">Question 1</p>
         <h2>Which city has the highest median sale price?</h2>
@@ -694,6 +1068,15 @@
           <p>However, I learned not to automatically trust everything the agent produced. In Q3, for example, the number of cities whose rankings changed was initially hardcoded instead of being calculated dynamically. I had to review the result, recognize the problem and ask for a correction. That showed me why checking code and comparing results with the original CSV matter, even when using AI.</p>
           <p>With pandas or SQL in a notebook, I would have had more direct control over calculations and found it easier to inspect intermediate results. Building an interactive website, though, would have required extra development work. Overall, I would use a coding agent to speed up development and build interactive features, but pandas or SQL when I want to explore data closely and independently verify calculations.</p>
         </article>
+      </section>
+
+      <section class="analysis-card" id="methods">
+        <p class="question-label">About the data</p>
+        <h2>Data and methods</h2>
+        <p class="definition">Unless a question explicitly requires all rows, sale-price analyses include prices from $10,000 through $5,000,000 inclusive. Q2 and the all-row half of Q3 intentionally use every recorded price to show the effect of outliers; Q9 counts every row with a recorded sale date.</p>
+        <p class="definition">Days on market is <code>contract_date</code> minus <code>list_date</code>, not the closing date. Rows missing either date are excluded from days-on-market calculations, not treated as zero. Blank garage, basement and fireplace values are shown as Unknown in the overview filters; other calculations exclude missing values only when the field is required.</p>
+        <p class="definition">City map points are medians of the source rows’ latitude and longitude for each city and state. Q1–Q10 use at least three different chart types: horizontal bars, mean/median dot comparisons, paired bars, a monthly line chart and a distance histogram.</p>
+        <p class="definition">Source: <a href="docs/data_description_sheet.md">College-town home sales dataset, version 1.0 (2026)</a>, University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
       </section>
     </div>
   </main>
@@ -896,6 +1279,7 @@
         values.forEach((value, index) => {
           const cell = document.createElement("td");
           cell.textContent = value === null || value === undefined ? "—" : String(value);
+          cell.dataset.label = headers[index] || "";
           if (numericColumns.includes(index)) cell.className = "numeric";
           tr.appendChild(cell);
         });
@@ -917,14 +1301,89 @@
       const svg = document.getElementById(id);
       svg.replaceChildren();
       svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      svg.setAttribute("preserveAspectRatio", "none");
       svg.setAttribute("role", "img");
       svg.setAttribute("aria-labelledby", `${id}-title ${id}-description`);
       svg.append(
         svgElement("title", { id: `${id}-title` }, title),
         svgElement("desc", { id: `${id}-description` }, description)
       );
+      requestAnimationFrame(fitChartsToViewport);
       return svg;
     }
+
+    function compactCityLabel(label) {
+      const city = label.split(",")[0];
+      const shortNames = {
+        "State College": "State Coll.",
+        "West Lafayette": "W. Lafayette",
+        "Charlottesville": "Charlottesv."
+      };
+      return shortNames[city] || (city.length > 12 ? `${city.slice(0, 10)}…` : city);
+    }
+
+    function compactCampusLabel(label) {
+      const shortNames = {
+        "The Pennsylvania State University": "Penn State",
+        "The University of North Carolina at Chapel Hill": "UNC–Chapel Hill",
+        "The University of Iowa": "Iowa",
+        "University of California, Davis": "UC Davis",
+        "University of Florida": "Florida",
+        "University of Georgia": "Georgia",
+        "University of Illinois Urbana-Champaign": "Illinois",
+        "University of Michigan": "Michigan",
+        "University of Virginia": "Virginia",
+        "University of Wisconsin-Madison": "Wisconsin",
+        "Purdue University": "Purdue"
+      };
+      return shortNames[label] || label;
+    }
+
+    function chartLabel(label) {
+      return label.includes("University") ? compactCampusLabel(label) : compactCityLabel(label);
+    }
+
+    function fitChartsToViewport() {
+      const narrow = window.innerWidth <= 620;
+      document.querySelectorAll("svg.chart, svg.q3-chart").forEach((svg) => {
+        const viewBox = svg.viewBox.baseVal;
+        if (!viewBox.width || !viewBox.height) return;
+        svg.querySelectorAll(".category-label").forEach((text) => {
+          if (!text.hasAttribute("data-full-label")) text.setAttribute("data-full-label", text.textContent);
+          const label = text.getAttribute("data-full-label");
+          text.textContent = narrow ? chartLabel(label) : label;
+        });
+        if (!narrow) {
+          svg.style.height = "";
+          svg.querySelectorAll("text[data-responsive-x]").forEach((text) => {
+            text.removeAttribute("transform");
+            text.removeAttribute("data-responsive-x");
+          });
+          return;
+        }
+        svg.style.height = `${viewBox.height}px`;
+        const xScale = svg.clientWidth / viewBox.width;
+        if (!xScale) return;
+        svg.querySelectorAll("text").forEach((text) => {
+          const x = Number(text.getAttribute("x"));
+          if (!Number.isFinite(x)) return;
+          if (!text.hasAttribute("data-responsive-x")) {
+            text.setAttribute("data-responsive-x", String(x));
+            const fontSize = Number(text.getAttribute("font-size")) || 11;
+            text.setAttribute("font-size", String(fontSize));
+          }
+          text.setAttribute("transform", `translate(${x} 0) scale(${1 / xScale} 1) translate(${-x} 0)`);
+        });
+      });
+    }
+
+    let viewportRefresh = () => {};
+    let viewportResizeTimer = null;
+    window.addEventListener("resize", () => {
+      fitChartsToViewport();
+      clearTimeout(viewportResizeTimer);
+      viewportResizeTimer = setTimeout(() => viewportRefresh(), 150);
+    });
 
     function axisText(svg, x, y, text, anchor = "middle") {
       svg.appendChild(svgElement("text", {
@@ -935,14 +1394,14 @@
     function drawBars(id, entries, title, valueLabel, formatter, options = {}) {
       const width = 980;
       const left = options.left || 310;
-      const plotWidth = width - left - 82;
+      const plotWidth = width - left - (window.innerWidth <= 620 ? 190 : 82);
       const top = 38;
       const rowHeight = options.rowHeight || 26;
       const height = top + entries.length * rowHeight + 42;
       const svg = prepareChart(id, title, `${entries.length} categories; horizontal bars show ${valueLabel}.`, width, height);
       const max = options.max || Math.max(...entries.map((entry) => entry.value || 0), 0);
       const domainMax = max > 0 ? max * 1.08 : 1;
-      const tickCount = 4;
+      const tickCount = window.innerWidth <= 620 ? 2 : 4;
 
       for (let tick = 0; tick <= tickCount; tick += 1) {
         const x = left + (plotWidth * tick) / tickCount;
@@ -953,7 +1412,7 @@
       entries.forEach((entry, index) => {
         const y = top + index * rowHeight;
         svg.appendChild(svgElement("text", {
-          x: left - 12, y: y + rowHeight * 0.67, "text-anchor": "end", "font-size": 12
+          x: left - 12, y: y + rowHeight * 0.67, "text-anchor": "end", "font-size": 12, class: "category-label"
         }, entry.label));
         if (entry.value === null || entry.value === undefined) {
           svg.appendChild(svgElement("text", {
@@ -976,7 +1435,7 @@
     function drawMeanMedian(id, entries) {
       const width = 980;
       const left = 310;
-      const plotWidth = width - left - 72;
+      const plotWidth = width - left - (window.innerWidth <= 620 ? 180 : 72);
       const top = 55;
       const rowHeight = 36;
       const height = top + entries.length * rowHeight + 40;
@@ -984,17 +1443,18 @@
       const max = Math.max(...entries.map((entry) => entry.mean), 0) * 1.08;
       const domainMax = max || 1;
 
-      for (let tick = 0; tick <= 4; tick += 1) {
-        const x = left + (plotWidth * tick) / 4;
+      const tickCount = window.innerWidth <= 620 ? 2 : 4;
+      for (let tick = 0; tick <= tickCount; tick += 1) {
+        const x = left + (plotWidth * tick) / tickCount;
         svg.appendChild(svgElement("line", { x1: x, y1: top - 17, x2: x, y2: height - 29, class: tick === 0 ? "axis" : "grid" }));
-        axisText(svg, x, height - 9, formatCurrency((domainMax * tick) / 4, 0));
+        axisText(svg, x, height - 9, formatCurrency((domainMax * tick) / tickCount, 0));
       }
       entries.forEach((entry, index) => {
         const y = top + index * rowHeight;
         const xMedian = left + (entry.median / domainMax) * plotWidth;
         const xMean = left + (entry.mean / domainMax) * plotWidth;
         svg.appendChild(svgElement("text", {
-          x: left - 12, y: y + 4, "text-anchor": "end", "font-size": 12
+          x: left - 12, y: y + 4, "text-anchor": "end", "font-size": 12, class: "category-label"
         }, entry.city));
         svg.appendChild(svgElement("line", {
           x1: Math.min(xMedian, xMean), y1: y, x2: Math.max(xMedian, xMean), y2: y, class: "connector"
@@ -1035,9 +1495,10 @@
         width,
         height
       );
-      const tickCount = 4;
+      const tickCount = window.innerWidth <= 620 ? 2 : 4;
 
-      svg.appendChild(svgElement("text", { x: 25, y: 21, "text-anchor": "middle", class: "muted", "font-size": 9, "font-weight": 700 }, "RANK"));
+      svg.appendChild(svgElement("text", { x: 25, y: 21, "text-anchor": "middle", class: "muted", "font-size": 9, "font-weight": 700 },
+        window.innerWidth <= 620 ? "R" : "RANK"));
       svg.appendChild(svgElement("text", { x: labelX, y: 21, class: "muted", "font-size": 9, "font-weight": 700 }, "CITY"));
       svg.appendChild(svgElement("text", { x: shiftX, y: 21, "text-anchor": "end", class: "muted", "font-size": 9, "font-weight": 700 }, "RANK Δ"));
 
@@ -1060,7 +1521,7 @@
         const rankShift = entry.validRank - entry.allRank;
         const movement = rankShift < 0 ? `↑${Math.abs(rankShift)}` : rankShift > 0 ? `↓${rankShift}` : "—";
         const barWidth = (mean / sharedMax) * plotWidth;
-        const cityText = svgElement("text", { x: labelX, y: y + 3.5, "font-size": 10.5 }, entry.city);
+        const cityText = svgElement("text", { x: labelX, y: y + 3.5, "font-size": 10.5, class: "category-label" }, entry.city);
         const rankText = svgElement("text", {
           x: 25, y: y + 3.5, "text-anchor": "middle", class: "muted", "font-size": 10, "font-weight": 650
         }, String(allRows ? entry.allRank : entry.validRank));
@@ -1102,21 +1563,22 @@
     function drawPairedBars(id, entries) {
       const width = 1020;
       const left = 345;
-      const plotWidth = width - left - 98;
+      const plotWidth = width - left - (window.innerWidth <= 620 ? 180 : 98);
       const top = 48;
       const rowHeight = 43;
       const height = top + entries.length * rowHeight + 38;
       const svg = prepareChart(id, "2024 and 2025 median sale price by campus area", "Each campus area shows paired median-price bars for 2024 and 2025, plus the percentage change.", width, height);
       const max = Math.max(...entries.flatMap((entry) => [entry.median24, entry.median25]), 0) * 1.08 || 1;
 
-      for (let tick = 0; tick <= 4; tick += 1) {
-        const x = left + (plotWidth * tick) / 4;
+      const tickCount = window.innerWidth <= 620 ? 2 : 4;
+      for (let tick = 0; tick <= tickCount; tick += 1) {
+        const x = left + (plotWidth * tick) / tickCount;
         svg.appendChild(svgElement("line", { x1: x, y1: top - 14, x2: x, y2: height - 28, class: tick === 0 ? "axis" : "grid" }));
-        axisText(svg, x, height - 8, formatCurrency((max * tick) / 4, 0));
+        axisText(svg, x, height - 8, formatCurrency((max * tick) / tickCount, 0));
       }
       entries.forEach((entry, index) => {
         const y = top + index * rowHeight;
-        svg.appendChild(svgElement("text", { x: left - 12, y: y + 12, "text-anchor": "end", "font-size": 11.5 }, entry.campus));
+        svg.appendChild(svgElement("text", { x: left - 12, y: y + 12, "text-anchor": "end", "font-size": 11.5, class: "category-label" }, entry.campus));
         [[entry.median24, "bar-alt", "2024"], [entry.median25, "bar", "2025"]].forEach(([value, className, year], pairIndex) => {
           const barY = y + pairIndex * 14;
           const barWidth = (value / max) * plotWidth;
@@ -1195,7 +1657,9 @@
         });
         bar.appendChild(svgElement("title", {}, `${bin.start}–${bin.end} miles: ${bin.count.toLocaleString("en-US")} sales`));
         svg.appendChild(bar);
-        axisText(svg, x + bandWidth / 2, height - 25, `${bin.start}–${bin.end}`);
+        if (window.innerWidth > 620 || index % 2 === 0 || index === bins.length - 1) {
+          axisText(svg, x + bandWidth / 2, height - 25, `${bin.start}–${bin.end}`);
+        }
       });
       if (distances.length) {
         const medianX = left + (middle / bucketCount) * plotWidth;
@@ -1616,6 +2080,10 @@
       document.getElementById("q10-bedrooms").value = String(defaultSelections.minBedrooms);
 
       const refresh = () => renderInteractiveResults(rows, staticResults.cities, staticResults.campuses, validYears);
+      viewportRefresh = () => {
+        renderStaticResults(rows, staticResults);
+        refresh();
+      };
       ["q7-bedrooms", "q9-city", "q9-year", "q10-campus"].forEach((id) => {
         document.getElementById(id).addEventListener("change", refresh);
       });
@@ -1623,6 +2091,455 @@
         document.getElementById(id).addEventListener("input", refresh);
       });
       refresh();
+    }
+
+    const dashboardPriceMin = validPriceMin;
+    const dashboardPriceMax = validPriceMax;
+    const dashboardFeatureIds = ["explore-garage", "explore-basement", "explore-fireplace"];
+    const dashboardSort = { key: "sale_date", direction: "desc" };
+    let dashboardTablePage = 0;
+    const dashboardParams = {
+      city: "explore-city", year: "explore-year", beds: "explore-beds",
+      minPrice: "explore-min-price", maxPrice: "explore-max-price",
+      minArea: "explore-min-area", maxArea: "explore-max-area",
+      garage: "explore-garage", basement: "explore-basement", fireplace: "explore-fireplace",
+      compareA: "compare-city-a", compareB: "compare-city-b"
+    };
+
+    function appendOptions(id, values, firstLabel = null) {
+      const select = document.getElementById(id);
+      select.replaceChildren();
+      if (firstLabel !== null) {
+        const option = document.createElement("option");
+        option.value = "";
+        option.textContent = firstLabel;
+        select.appendChild(option);
+      }
+      values.forEach((value) => {
+        const option = document.createElement("option");
+        option.value = String(value);
+        option.textContent = String(value);
+        select.appendChild(option);
+      });
+    }
+
+    function dashboardQueryState(cities, years, bedrooms, areaMin, areaMax) {
+      const params = new URLSearchParams(window.location.search);
+      const city = params.get("city") || "";
+      const year = params.get("year") || "";
+      const beds = params.get("beds") || "";
+      const numericParam = (key, fallback, min, max) => {
+        const parsed = Number(params.get(key));
+        return params.has(key) && Number.isFinite(parsed) ? Math.min(max, Math.max(min, parsed)) : fallback;
+      };
+      return {
+        city: cities.includes(city) ? city : "",
+        year: years.includes(Number(year)) ? year : "",
+        beds: bedrooms.includes(Number(beds)) ? beds : "",
+        minPrice: numericParam("minPrice", dashboardPriceMin, dashboardPriceMin, dashboardPriceMax),
+        maxPrice: numericParam("maxPrice", dashboardPriceMax, dashboardPriceMin, dashboardPriceMax),
+        minArea: Math.round(numericParam("minArea", areaMin, areaMin, areaMax)),
+        maxArea: Math.round(numericParam("maxArea", areaMax, areaMin, areaMax)),
+        garage: ["any", "yes", "no", "unknown"].includes(params.get("garage")) ? params.get("garage") : "any",
+        basement: ["any", "yes", "no", "unknown"].includes(params.get("basement")) ? params.get("basement") : "any",
+        fireplace: ["any", "yes", "no", "unknown"].includes(params.get("fireplace")) ? params.get("fireplace") : "any",
+        compareA: cities.includes(params.get("compareA")) ? params.get("compareA") : cities[0],
+        compareB: cities.includes(params.get("compareB")) ? params.get("compareB") : (cities[1] || cities[0])
+      };
+    }
+
+    function setDashboardControls(state) {
+      Object.entries(dashboardParams).forEach(([key, id]) => {
+        const control = document.getElementById(id);
+        if (control) control.value = String(state[key] ?? "");
+      });
+      document.getElementById("explore-min-area-range").value = String(state.minArea);
+      document.getElementById("explore-max-area-range").value = String(state.maxArea);
+      document.getElementById("explore-min-area").value = String(state.minArea);
+      document.getElementById("explore-max-area").value = String(state.maxArea);
+    }
+
+    function readDashboardControls(areaMin, areaMax) {
+      const number = (id) => {
+        const value = document.getElementById(id).value.trim();
+        return value === "" ? null : Number(value);
+      };
+      const state = {
+        city: document.getElementById("explore-city").value,
+        year: document.getElementById("explore-year").value,
+        beds: document.getElementById("explore-beds").value,
+        minPrice: number("explore-min-price"),
+        maxPrice: number("explore-max-price"),
+        minArea: number("explore-min-area"),
+        maxArea: number("explore-max-area"),
+        garage: document.getElementById("explore-garage").value,
+        basement: document.getElementById("explore-basement").value,
+        fireplace: document.getElementById("explore-fireplace").value,
+        compareA: document.getElementById("compare-city-a").value,
+        compareB: document.getElementById("compare-city-b").value
+      };
+      const valid = state.minPrice !== null && state.maxPrice !== null
+        && state.minPrice >= dashboardPriceMin && state.maxPrice <= dashboardPriceMax
+        && state.minPrice <= state.maxPrice
+        && state.minArea !== null && state.maxArea !== null
+        && Number.isInteger(state.minArea) && Number.isInteger(state.maxArea)
+        && state.minArea >= areaMin && state.maxArea <= areaMax && state.minArea <= state.maxArea;
+      if (!valid) {
+        document.getElementById("share-status").textContent =
+          `Use prices from ${formatCurrency(dashboardPriceMin)} to ${formatCurrency(dashboardPriceMax)}, and ensure each minimum does not exceed its maximum.`;
+        return null;
+      }
+      return state;
+    }
+
+    function saveDashboardState(state) {
+      const url = new URL(window.location.href);
+      Object.keys(dashboardParams).forEach((key) => url.searchParams.set(key, String(state[key] ?? "")));
+      history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    }
+
+    function dashboardRowsMatch(row, state, ignoreCity = false) {
+      const price = numberOrNull(row.sale_price);
+      const area = numberOrNull(row.living_area_sqft);
+      const date = isoDateParts(row.sale_date);
+      if (!hasValidPrice(row) || price < state.minPrice || price > state.maxPrice) return false;
+      if (!ignoreCity && state.city && cityName(row) !== state.city) return false;
+      if (state.year && (!date || date.year !== Number(state.year))) return false;
+      if (state.beds && numberOrNull(row.beds) !== Number(state.beds)) return false;
+      if (area === null || area < state.minArea || area > state.maxArea) return false;
+      return dashboardFeatureIds.every((id) => {
+        const column = id === "explore-garage" ? "has_garage"
+          : id === "explore-basement" ? "has_basement" : "has_fireplace";
+        const choice = state[id.replace("explore-", "")];
+        if (choice === "any") return true;
+        const value = row[column];
+        return choice === "unknown" ? value === "" : value === (choice === "yes" ? "1" : "0");
+      });
+    }
+
+    function mapCityCoordinates(rows) {
+      const groups = groupBy(rows, cityName);
+      return [...groups.entries()].map(([city, sales]) => ({
+        city,
+        latitude: median(sales.map((row) => numberOrNull(row.latitude)).filter((value) => value !== null)),
+        longitude: median(sales.map((row) => numberOrNull(row.longitude)).filter((value) => value !== null))
+      })).filter((entry) => entry.latitude !== null && entry.longitude !== null);
+    }
+
+    function renderCityMap(locations, selectedCity) {
+      const svg = document.getElementById("city-map");
+      svg.replaceChildren();
+      const cityList = document.getElementById("map-city-list");
+      cityList.replaceChildren();
+      const width = 760;
+      const height = 380;
+      const narrow = window.innerWidth <= 620;
+      svg.setAttribute("preserveAspectRatio", "none");
+      svg.style.height = narrow ? `${height}px` : "";
+      const xScale = svg.clientWidth ? width / svg.clientWidth : 1;
+      const margin = 44;
+      const minLon = Math.min(...locations.map((point) => point.longitude));
+      const maxLon = Math.max(...locations.map((point) => point.longitude));
+      const minLat = Math.min(...locations.map((point) => point.latitude));
+      const maxLat = Math.max(...locations.map((point) => point.latitude));
+      [0.25, 0.5, 0.75].forEach((fraction) => {
+        const x = margin + (width - margin * 2) * fraction;
+        const y = margin + (height - margin * 2) * fraction;
+        svg.append(
+          svgElement("line", { x1: x, y1: margin, x2: x, y2: height - margin, class: "map-grid" }),
+          svgElement("line", { x1: margin, y1: y, x2: width - margin, y2: y, class: "map-grid" })
+        );
+      });
+      locations.forEach((point) => {
+        const x = margin + ((point.longitude - minLon) / Math.max(maxLon - minLon, 1)) * (width - margin * 2);
+        const y = height - margin - ((point.latitude - minLat) / Math.max(maxLat - minLat, 1)) * (height - margin * 2);
+        const selectCity = () => {
+          document.getElementById("explore-city").value = point.city;
+          refreshDashboard();
+        };
+        const circle = svgElement("circle", {
+          cx: x, cy: y, r: 8, class: "map-point", tabindex: 0, role: "button",
+          "aria-label": `Filter to ${point.city}`, "aria-pressed": String(point.city === selectedCity)
+        });
+        if (narrow) circle.setAttribute("transform", `translate(${x} 0) scale(${xScale} 1) translate(${-x} 0)`);
+        circle.appendChild(svgElement("title", {}, `${point.city}: median location ${point.latitude.toFixed(5)}, ${point.longitude.toFixed(5)}. Select to filter.`));
+        circle.addEventListener("click", selectCity);
+        circle.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            circle.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+          }
+        });
+        svg.appendChild(circle);
+        const button = document.createElement("button");
+        button.className = "map-city-button";
+        button.type = "button";
+        button.textContent = point.city;
+        button.title = `Median location ${point.latitude.toFixed(5)}, ${point.longitude.toFixed(5)}`;
+        button.setAttribute("aria-pressed", String(point.city === selectedCity));
+        button.addEventListener("click", selectCity);
+        cityList.appendChild(button);
+      });
+    }
+
+    function dashboardSortValue(row, key) {
+      if (key === "city") return cityName(row).toLocaleLowerCase();
+      if (key === "sale_date") return isoDateParts(row.sale_date)?.timestamp ?? null;
+      if (key === "sale_price") return numberOrNull(row.sale_price);
+      if (key === "beds") return numberOrNull(row.beds);
+      if (key === "living_area_sqft") return numberOrNull(row.living_area_sqft);
+      return row.university.toLocaleLowerCase();
+    }
+
+    function renderDashboardTable(rows) {
+      const container = document.getElementById("explore-table");
+      const columns = [
+        ["city", "City"], ["sale_date", "Sale date"], ["sale_price", "Sale price"],
+        ["beds", "Bedrooms"], ["living_area_sqft", "Living area (sq ft)"], ["university", "Campus area"]
+      ];
+      const sorted = [...rows].sort((a, b) => {
+        const first = dashboardSortValue(a, dashboardSort.key);
+        const second = dashboardSortValue(b, dashboardSort.key);
+        if (first === null) return second === null ? 0 : 1;
+        if (second === null) return -1;
+        const comparison = typeof first === "string" ? first.localeCompare(second) : first - second;
+        return dashboardSort.direction === "asc" ? comparison : -comparison;
+      });
+      const pageSize = 25;
+      const pageCount = Math.max(1, Math.ceil(sorted.length / pageSize));
+      dashboardTablePage = Math.min(dashboardTablePage, pageCount - 1);
+      const pageStart = dashboardTablePage * pageSize;
+      const table = document.createElement("table");
+      const thead = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+      columns.forEach(([key, label]) => {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.setAttribute("aria-sort", dashboardSort.key === key
+          ? (dashboardSort.direction === "asc" ? "ascending" : "descending") : "none");
+        const button = document.createElement("button");
+        button.className = "sort-button";
+        button.type = "button";
+        button.textContent = `${label}${dashboardSort.key === key ? (dashboardSort.direction === "asc" ? " ↑" : " ↓") : ""}`;
+        button.addEventListener("click", () => {
+          dashboardSort.direction = dashboardSort.key === key
+            ? (dashboardSort.direction === "asc" ? "desc" : "asc") : "asc";
+          dashboardSort.key = key;
+          dashboardTablePage = 0;
+          renderDashboardTable(rows);
+        });
+        th.appendChild(button);
+        headerRow.appendChild(th);
+      });
+      thead.appendChild(headerRow);
+      const tbody = document.createElement("tbody");
+      sorted.slice(pageStart, pageStart + pageSize).forEach((row) => {
+        const values = [
+          cityName(row), row.sale_date || "—", formatCurrency(numberOrNull(row.sale_price)),
+          numberOrNull(row.beds) ?? "—", numberOrNull(row.living_area_sqft)?.toLocaleString("en-US") ?? "Unknown",
+          row.university
+        ];
+        const tr = document.createElement("tr");
+        values.forEach((value, index) => {
+          const td = document.createElement("td");
+          td.textContent = String(value);
+          td.dataset.label = columns[index][1];
+          if (index >= 2 && index <= 4) td.classList.add("numeric");
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      table.append(thead, tbody);
+      container.replaceChildren(table);
+      document.getElementById("explore-table-count").textContent =
+        sorted.length
+          ? `Showing ${pageStart + 1}–${Math.min(pageStart + pageSize, sorted.length)} of ${sorted.length.toLocaleString("en-US")} matching sales; sorting applies to all.`
+          : "No matching sales.";
+      const pagination = document.getElementById("explore-pagination");
+      pagination.replaceChildren();
+      if (pageCount > 1) {
+        const previous = document.createElement("button");
+        previous.type = "button";
+        previous.className = "action-button";
+        previous.textContent = "Previous";
+        previous.disabled = dashboardTablePage === 0;
+        previous.addEventListener("click", () => {
+          dashboardTablePage -= 1;
+          renderDashboardTable(rows);
+        });
+        const next = document.createElement("button");
+        next.type = "button";
+        next.className = "action-button";
+        next.textContent = "Next";
+        next.disabled = dashboardTablePage >= pageCount - 1;
+        next.addEventListener("click", () => {
+          dashboardTablePage += 1;
+          renderDashboardTable(rows);
+        });
+        const pageLabel = document.createElement("span");
+        pageLabel.textContent = `Page ${dashboardTablePage + 1} of ${pageCount}`;
+        pagination.append(previous, pageLabel, next);
+      }
+    }
+
+    function renderComparison(rows, state) {
+      const container = document.getElementById("compare-results");
+      container.replaceChildren();
+      [state.compareA, state.compareB].forEach((city) => {
+        const matches = rows.filter((row) => cityName(row) === city && dashboardRowsMatch(row, state, true));
+        const card = document.createElement("article");
+        card.className = "compare-card";
+        const heading = document.createElement("h4");
+        heading.textContent = city;
+        const count = document.createElement("p");
+        count.textContent = `${matches.length.toLocaleString("en-US")} matching sales`;
+        const medianValue = document.createElement("p");
+        medianValue.textContent = `Median: ${formatCurrency(median(matches.map((row) => numberOrNull(row.sale_price))))}`;
+        card.append(heading, count, medianValue);
+        container.appendChild(card);
+      });
+    }
+
+    function refreshDashboard() {
+      const state = readDashboardControls(dashboardAreaMin, dashboardAreaMax);
+      if (!state) return;
+      saveDashboardState(state);
+      document.getElementById("share-status").textContent = "Filter settings are saved in this page URL.";
+      const matches = dashboardRows.filter((row) => dashboardRowsMatch(row, state));
+      document.getElementById("explore-count").textContent = matches.length.toLocaleString("en-US");
+      document.getElementById("explore-median").textContent =
+        formatCurrency(median(matches.map((row) => numberOrNull(row.sale_price))));
+      const cityGroups = groupBy(matches, cityName);
+      const chartEntries = dashboardCities.map((city) => {
+        const sales = cityGroups.get(city) || [];
+        return {
+          label: city, value: median(sales.map((row) => numberOrNull(row.sale_price))),
+          display: sales.length ? formatCurrency(median(sales.map((row) => numberOrNull(row.sale_price)))) : "No sales",
+          tooltip: `${city}: ${sales.length.toLocaleString("en-US")} matching sales`
+        };
+      });
+      drawBars("explore-chart", chartEntries, "Median valid sale price by city for current filters",
+        "median sale price", (value) => formatCurrency(value), { left: 230 });
+      renderCityMap(dashboardLocations, state.city);
+      renderComparison(dashboardRows, state);
+      dashboardTablePage = 0;
+      renderDashboardTable(matches);
+    }
+
+    let dashboardRows = [];
+    let dashboardCities = [];
+    let dashboardLocations = [];
+    let dashboardAreaMin = 0;
+    let dashboardAreaMax = 0;
+
+    function initializeDashboard(rows) {
+      dashboardRows = rows;
+      dashboardCities = [...new Set(rows.map(cityName))].sort((a, b) => a.localeCompare(b));
+      const years = [...new Set(rows.map((row) => isoDateParts(row.sale_date)?.year).filter((year) => year !== undefined))]
+        .sort((a, b) => a - b);
+      const bedrooms = [...new Set(rows.map((row) => numberOrNull(row.beds)).filter((value) => value !== null && Number.isInteger(value)))]
+        .sort((a, b) => a - b);
+      const areaValues = rows.map((row) => numberOrNull(row.living_area_sqft)).filter((value) => value !== null);
+      dashboardAreaMin = Math.min(...areaValues);
+      dashboardAreaMax = Math.max(...areaValues);
+      appendOptions("explore-city", dashboardCities, "All cities");
+      appendOptions("explore-year", years, "All years");
+      appendOptions("explore-beds", bedrooms, "Any bedrooms");
+      ["compare-city-a", "compare-city-b"].forEach((id) => appendOptions(id, dashboardCities));
+      ["explore-min-area", "explore-max-area"].forEach((id) => {
+        const input = document.getElementById(id);
+        input.min = String(dashboardAreaMin);
+        input.max = String(dashboardAreaMax);
+      });
+      ["explore-min-area-range", "explore-max-area-range"].forEach((id) => {
+        const input = document.getElementById(id);
+        input.min = String(dashboardAreaMin);
+        input.max = String(dashboardAreaMax);
+        input.step = "1";
+      });
+      document.getElementById("explore-min-price").min = String(dashboardPriceMin);
+      document.getElementById("explore-min-price").max = String(dashboardPriceMax);
+      document.getElementById("explore-max-price").min = String(dashboardPriceMin);
+      document.getElementById("explore-max-price").max = String(dashboardPriceMax);
+      dashboardLocations = mapCityCoordinates(rows);
+      const state = dashboardQueryState(dashboardCities, years, bedrooms, dashboardAreaMin, dashboardAreaMax);
+      setDashboardControls(state);
+      document.getElementById("explore-min-price").value = String(state.minPrice);
+      document.getElementById("explore-max-price").value = String(state.maxPrice);
+
+      ["explore-min-area", "explore-max-area"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", () => {
+          const minInput = document.getElementById("explore-min-area");
+          const maxInput = document.getElementById("explore-max-area");
+          if (!minInput.value || !maxInput.value) return;
+          let minimum = Math.round(Math.min(dashboardAreaMax, Math.max(dashboardAreaMin, Number(minInput.value))));
+          let maximum = Math.round(Math.min(dashboardAreaMax, Math.max(dashboardAreaMin, Number(maxInput.value))));
+          if (minimum > maximum) {
+            if (document.activeElement === minInput) maximum = minimum;
+            else minimum = maximum;
+          }
+          minInput.value = String(minimum);
+          maxInput.value = String(maximum);
+          document.getElementById("explore-min-area-range").value = String(minimum);
+          document.getElementById("explore-max-area-range").value = String(maximum);
+          refreshDashboard();
+        });
+      });
+      [["explore-min-area-range", "explore-min-area"], ["explore-max-area-range", "explore-max-area"]].forEach(([sliderId, inputId]) => {
+        document.getElementById(sliderId).addEventListener("input", (event) => {
+          const isMinimum = sliderId.includes("min-");
+          const counterpart = document.getElementById(isMinimum ? "explore-max-area" : "explore-min-area");
+          if (isMinimum && Number(event.target.value) > Number(counterpart.value)) counterpart.value = event.target.value;
+          if (!isMinimum && Number(event.target.value) < Number(counterpart.value)) counterpart.value = event.target.value;
+          document.getElementById(inputId).value = event.target.value;
+          const otherSlider = document.getElementById(isMinimum ? "explore-max-area-range" : "explore-min-area-range");
+          otherSlider.value = counterpart.value;
+          refreshDashboard();
+        });
+      });
+      ["explore-min-price", "explore-max-price"].forEach((id) =>
+        document.getElementById(id).addEventListener("input", refreshDashboard));
+      ["explore-city", "explore-year", "explore-beds", ...dashboardFeatureIds, "compare-city-a", "compare-city-b"].forEach((id) =>
+        document.getElementById(id).addEventListener("change", refreshDashboard));
+      document.getElementById("copy-share-link").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          document.getElementById("share-status").textContent = "Share link copied.";
+        } catch (error) {
+          document.getElementById("share-status").textContent = "Copy was unavailable; copy the current page address from your browser.";
+        }
+      });
+      window.addEventListener("popstate", () => {
+        const restored = dashboardQueryState(dashboardCities, years, bedrooms, dashboardAreaMin, dashboardAreaMax);
+        setDashboardControls(restored);
+        document.getElementById("explore-min-price").value = String(restored.minPrice);
+        document.getElementById("explore-max-price").value = String(restored.maxPrice);
+        refreshDashboard();
+      });
+      const previousViewportRefresh = viewportRefresh;
+      viewportRefresh = () => {
+        previousViewportRefresh();
+        refreshDashboard();
+      };
+      refreshDashboard();
+    }
+
+    function initializeTheme() {
+      const button = document.getElementById("theme-toggle");
+      const setTheme = (theme) => {
+        const dark = theme === "dark";
+        document.body.dataset.theme = dark ? "dark" : "light";
+        button.setAttribute("aria-pressed", String(dark));
+        button.textContent = dark ? "Use light mode" : "Use dark mode";
+      };
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem("home-sales-theme"); } catch (error) { savedTheme = null; }
+      setTheme(savedTheme === "dark" ? "dark" : "light");
+      button.addEventListener("click", () => {
+        const theme = document.body.dataset.theme === "dark" ? "light" : "dark";
+        setTheme(theme);
+        try { localStorage.setItem("home-sales-theme", theme); } catch (error) { /* Theme still applies for this page view. */ }
+      });
     }
 
     fetch(dataPath)
@@ -1635,6 +2552,8 @@
         const staticResults = calculateStaticResults(rows);
         renderStaticResults(rows, staticResults);
         initializeInteractiveControls(rows, staticResults);
+        initializeDashboard(rows);
+        initializeTheme();
         renderInsights(rows);
       })
       .catch((error) => {
