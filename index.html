@@ -261,6 +261,85 @@
       border-bottom: 1px solid #edf1f2;
     }
 
+    .q3-charts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .q3-chart-panel {
+      min-width: 0;
+      padding: 15px 12px 10px;
+      border: 1px solid #e3eaed;
+      border-radius: 12px;
+      background: #fbfcfc;
+    }
+
+    .q3-chart-panel h3 {
+      min-height: 2.5em;
+      margin: 0 0 3px;
+      font-size: 0.96rem;
+      line-height: 1.3;
+    }
+
+    .q3-chart-panel p {
+      min-height: 2.5em;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .q3-chart-scroll {
+      max-width: 100%;
+      margin-top: 8px;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+    }
+
+    .q3-chart {
+      display: block;
+      width: 100%;
+      min-width: 520px;
+      height: auto;
+      overflow: visible;
+      font-family: inherit;
+    }
+
+    .q3-chart text { fill: var(--ink); }
+    .q3-chart .muted { fill: var(--muted); }
+    .q3-chart .axis { stroke: #ccd7dc; stroke-width: 1; }
+    .q3-chart .grid { stroke: #e8edef; stroke-width: 1; }
+    .q3-chart .all-rows-bar { fill: var(--blue); }
+    .q3-chart .valid-rows-bar { fill: var(--teal); }
+    .q3-chart .rank-change { fill: #9a5a16; font-weight: 750; }
+
+    .q3-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .q3-legend span {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .q3-legend i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      background: var(--blue);
+    }
+
+    .q3-legend .valid-key { background: var(--teal); }
+
     svg.chart {
       display: block;
       width: 100%;
@@ -380,6 +459,11 @@
       .analysis-card { border-radius: 14px; }
       .data-note { grid-template-columns: 25px 1fr; }
       .chart-heading { align-items: flex-start; }
+      .q3-chart-panel h3, .q3-chart-panel p { min-height: 0; }
+    }
+
+    @media (max-width: 760px) {
+      .q3-charts { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -438,8 +522,23 @@
         <h2>How does the city mean-price ranking change?</h2>
         <p class="definition">Cities are ranked by mean sale price twice: first using all rows, then using only valid-price sales. Rank 1 is the highest mean.</p>
         <p class="answer" id="q3-answer"></p>
-        <div class="chart-heading"><h3>Rank movement after applying the valid-price rule</h3><span>Negative change moves up; positive change moves down</span></div>
-        <div class="chart-scroll"><svg class="chart" id="q3-chart"></svg></div>
+        <div class="q3-charts" aria-label="Comparison of city mean sale prices and rankings">
+          <section class="q3-chart-panel" aria-labelledby="q3-all-title">
+            <h3 id="q3-all-title">Mean sale price · all rows</h3>
+            <p>All recorded sale prices. Sorted highest to lowest; rank movement shows change versus the valid-price chart.</p>
+            <div class="q3-chart-scroll"><svg class="q3-chart" id="q3-all-chart"></svg></div>
+          </section>
+          <section class="q3-chart-panel" aria-labelledby="q3-valid-title">
+            <h3 id="q3-valid-title">Mean sale price · valid-price rows</h3>
+            <p>Sale prices from $10,000 to $5,000,000 inclusive. Sorted highest to lowest; same dollar scale as the chart at left.</p>
+            <div class="q3-chart-scroll"><svg class="q3-chart" id="q3-valid-chart"></svg></div>
+          </section>
+        </div>
+        <div class="q3-legend" aria-label="Rank movement legend">
+          <span><i></i>All rows</span>
+          <span><i class="valid-key"></i>Valid-price rows</span>
+          <span>↑ moves to a better (higher) rank · ↓ moves to a lower rank · — unchanged</span>
+        </div>
         <details><summary>View all city ranks and positions</summary><div id="q3-table"></div></details>
       </section>
 
@@ -836,36 +935,90 @@
       });
     }
 
-    function drawRankChanges(id, entries) {
-      const width = 980;
-      const left = 310;
-      const center = 625;
-      const plotWidth = 210;
-      const top = 48;
-      const rowHeight = 34;
-      const height = top + Math.max(entries.length, 1) * rowHeight + 42;
-      const svg = prepareChart(id, "Cities that changed rank", "Signed rank change equals valid-price rank minus all-row rank; negative values improved.", width, height);
-      [-2, -1, 0, 1, 2].forEach((tick) => {
-        const x = center + (tick / 2) * plotWidth;
-        svg.appendChild(svgElement("line", { x1: x, y1: top - 12, x2: x, y2: height - 29, class: tick === 0 ? "axis" : "grid" }));
-        axisText(svg, x, height - 9, String(tick));
-      });
-      if (!entries.length) {
-        axisText(svg, center, top + 16, "No cities changed rank", "middle");
-        return;
+    function drawQ3MeanChart(id, entries, series, sharedMax) {
+      const width = 570;
+      const labelX = 44;
+      const barStart = 178;
+      const plotWidth = 250;
+      const valueX = 510;
+      const shiftX = 562;
+      const top = 35;
+      const rowHeight = 25;
+      const height = top + entries.length * rowHeight + 62;
+      const allRows = series === "all";
+      const seriesLabel = allRows ? "all rows" : "valid-price rows";
+      const title = allRows
+        ? "Mean sale price by city using all rows"
+        : "Mean sale price by city using valid-price rows";
+      const svg = prepareChart(
+        id,
+        title,
+        `All ${entries.length} cities, sorted from highest to lowest mean sale price using ${seriesLabel}. Horizontal scale matches the other Q3 chart. Rank movement shows the change after applying the valid-price rule.`,
+        width,
+        height
+      );
+      const tickCount = 4;
+
+      svg.appendChild(svgElement("text", { x: 25, y: 21, "text-anchor": "middle", class: "muted", "font-size": 9, "font-weight": 700 }, "RANK"));
+      svg.appendChild(svgElement("text", { x: labelX, y: 21, class: "muted", "font-size": 9, "font-weight": 700 }, "CITY"));
+      svg.appendChild(svgElement("text", { x: shiftX, y: 21, "text-anchor": "end", class: "muted", "font-size": 9, "font-weight": 700 }, "RANK Δ"));
+
+      for (let tick = 0; tick <= tickCount; tick += 1) {
+        const x = barStart + (plotWidth * tick) / tickCount;
+        const value = (sharedMax * tick) / tickCount;
+        svg.appendChild(svgElement("line", {
+          x1: x, y1: top - 8, x2: x, y2: top + entries.length * rowHeight - 4,
+          class: tick === 0 ? "axis" : "grid"
+        }));
+        const tickLabel = value >= 1000000
+          ? `$${formatNumber(value / 1000000, value % 1000000 === 0 ? 1 : 2)}M`
+          : value === 0 ? "$0" : `$${formatNumber(value / 1000, 0)}k`;
+        axisText(svg, x, top + entries.length * rowHeight + 14, tickLabel);
       }
+
       entries.forEach((entry, index) => {
-        const y = top + index * rowHeight;
-        svg.appendChild(svgElement("text", { x: left - 12, y: y + 4, "text-anchor": "end", "font-size": 12 }, entry.city));
-        const x = center + (entry.change / 2) * plotWidth;
-        const rect = svgElement("rect", {
-          x: Math.min(center, x), y: y - 7, width: Math.max(Math.abs(x - center), 2), height: 14, rx: 4,
-          class: entry.change < 0 ? "bar" : "bar-negative"
+        const y = top + index * rowHeight + rowHeight / 2;
+        const mean = allRows ? entry.allMean : entry.validMean;
+        const rankShift = entry.validRank - entry.allRank;
+        const movement = rankShift < 0 ? `↑${Math.abs(rankShift)}` : rankShift > 0 ? `↓${rankShift}` : "—";
+        const barWidth = (mean / sharedMax) * plotWidth;
+        const cityText = svgElement("text", { x: labelX, y: y + 3.5, "font-size": 10.5 }, entry.city);
+        const rankText = svgElement("text", {
+          x: 25, y: y + 3.5, "text-anchor": "middle", class: "muted", "font-size": 10, "font-weight": 650
+        }, String(allRows ? entry.allRank : entry.validRank));
+        const bar = svgElement("rect", {
+          x: barStart, y: y - 6, width: Math.max(barWidth, 1), height: 12, rx: 3,
+          class: allRows ? "all-rows-bar" : "valid-rows-bar"
         });
-        rect.appendChild(svgElement("title", {}, `${entry.city}: rank ${entry.allRank} to ${entry.validRank} (${entry.change > 0 ? "+" : ""}${entry.change})`));
-        svg.appendChild(rect);
-        svg.appendChild(svgElement("text", { x: x + (entry.change < 0 ? -8 : 8), y: y + 4, "text-anchor": entry.change < 0 ? "end" : "start", "font-size": 11, "font-weight": 700 }, `${entry.change > 0 ? "+" : ""}${entry.change}`));
+        bar.appendChild(svgElement("title", {}, `${entry.city}: rank ${allRows ? entry.allRank : entry.validRank}, mean ${formatCurrency(mean)}; rank ${entry.allRank} using all rows and ${entry.validRank} using valid-price rows`));
+        const valueText = svgElement("text", {
+          x: valueX, y: y + 3.5, "text-anchor": "end", "font-size": 10.5, "font-weight": 700
+        }, formatCurrency(mean));
+        const shiftText = svgElement("text", {
+          x: shiftX, y: y + 3.5, "text-anchor": "end",
+          class: rankShift === 0 ? "muted" : "rank-change", "font-size": 10
+        }, movement);
+        shiftText.appendChild(svgElement("title", {}, rankShift < 0
+          ? `Improves ${Math.abs(rankShift)} positions after applying the valid-price rule`
+          : rankShift > 0
+            ? `Drops ${rankShift} positions after applying the valid-price rule`
+            : "No rank change after applying the valid-price rule"));
+        svg.append(cityText, rankText, bar, valueText, shiftText);
       });
+
+      svg.appendChild(svgElement("text", {
+        x: barStart + plotWidth / 2, y: height - 5, "text-anchor": "middle",
+        class: "muted", "font-size": 10, "font-weight": 650
+      }, "Mean sale price (USD) · shared scale"));
+    }
+
+    function drawQ3MeanCharts(entries) {
+      const allRows = [...entries].sort((a, b) => b.allMean - a.allMean || a.city.localeCompare(b.city));
+      const validRows = [...entries].sort((a, b) => b.validMean - a.validMean || a.city.localeCompare(b.city));
+      const largestMean = Math.max(...entries.flatMap((entry) => [entry.allMean, entry.validMean]));
+      const sharedMax = Math.ceil(largestMean / 100000) * 100000;
+      drawQ3MeanChart("q3-all-chart", allRows, "all", sharedMax);
+      drawQ3MeanChart("q3-valid-chart", validRows, "valid", sharedMax);
     }
 
     function drawPairedBars(id, entries) {
@@ -1006,8 +1159,15 @@
       }).sort((a, b) => b.mean - a.mean || a.city.localeCompare(b.city));
       const allRanks = new Map(q3all.map((entry, index) => [entry.city, index + 1]));
       const validRanks = new Map(q3valid.map((entry, index) => [entry.city, index + 1]));
+      const allMeans = new Map(q3all.map((entry) => [entry.city, entry.mean]));
+      const validMeans = new Map(q3valid.map((entry) => [entry.city, entry.mean]));
       const q3 = cities.map((city) => ({
-        city, allRank: allRanks.get(city), validRank: validRanks.get(city), change: validRanks.get(city) - allRanks.get(city)
+        city,
+        allRank: allRanks.get(city),
+        validRank: validRanks.get(city),
+        change: validRanks.get(city) - allRanks.get(city),
+        allMean: allMeans.get(city),
+        validMean: validMeans.get(city)
       }));
 
       const q4Rows = validRows.filter((row) => row.sale_date);
@@ -1088,7 +1248,7 @@
         : "No cities changed rank.";
       document.getElementById("q3-answer").innerHTML =
         `${changed.length} ${changed.length === 1 ? "city changes" : "cities change"} position: <strong>${changeSentence}</strong>. The other ${result.cities.length - changed.length} cities keep their ranks.`;
-      drawRankChanges("q3-chart", changed);
+      drawQ3MeanCharts(result.q3);
       renderTable("q3-table", ["City", "All-row rank", "Valid-price rank", "Position change"],
         result.q3.map((entry) => [entry.city, entry.allRank, entry.validRank, entry.change > 0 ? `${entry.change} lower` : entry.change < 0 ? `${Math.abs(entry.change)} higher` : "No change"]), [1, 2, 3]);
 
